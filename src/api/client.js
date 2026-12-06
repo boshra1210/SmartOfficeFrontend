@@ -1,6 +1,6 @@
 // Single place where the React app talks to the Express / MongoDB API.
-// In dev, Vite proxies /api -> http://localhost:5001 (see vite.config.js).
-const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+// Default points to local backend; override with VITE_API_URL for deployed environments.
+const BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
 const TOKEN_KEY = 'nexus_token';
 
 export function getToken() {
